@@ -1,0 +1,63 @@
+{
+  "name": "cobblestone-browser",
+  "productName": "Cobblestone",
+  "version": "1.0.0",
+  "description": "A browser app made using React and Electron.",
+  "license": "ISC",
+  "author": "Skuller",
+  "type": "commonjs",
+  "main": "main/app.js",
+  "publish": {
+    "provider": "github",
+    "owner": "ImSkuller",
+    "repo": "cobblestone-browser-electron"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:electron\"",
+    "dev:renderer": "cd renderer && npm run dev",
+    "dev:electron": "set NODE_ENV=development && wait-on http://localhost:5173 && electron .",
+    "build:renderer": "cd renderer && npm run build",
+    "build": "npm run build:renderer && electron-builder"
+  },
+  "build": {
+    "appId": "com.skuller.cobblestone",
+    "productName": "Cobblestone",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "main/**/*",
+      "renderer/dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "electron-updater": "^6.8.3",
+    "wait-on": "^9.0.4"
+  },
+  "devDependencies": {
+    "electron": "^40.6.0",
+    "electron-builder": "^26.8.1"
+  }
+}
